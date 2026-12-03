@@ -84,7 +84,7 @@ interface SpeciesInfo {
   inertia: number;
   /** Tail beat frequency factor: big animals beat slower (1 up to 0.3 m). */
   hzK: number;
-  /** Tail amplitude factor for low bodyWave (tail-driven swimmers swing the tail wider). */
+  /** Tail amplitude factor: low bodyWave swings the tail wider, swim.tailBeat scales it. */
   ampK: number;
 }
 
@@ -193,7 +193,7 @@ export class FishSim {
       sizeK,
       inertia: Math.sqrt(sizeK),
       hzK: Math.min(1, Math.pow(0.3 / sw.bodyLength, 0.7)),
-      ampK: Math.max(1, 1 + (0.5 - (sw.bodyWave ?? 0.5)) * 1.6),
+      ampK: Math.max(1, 1 + (0.5 - (sw.bodyWave ?? 0.5)) * 1.6) * (sw.tailBeat ?? 1),
       batch: {
         species: def,
         capacity: cap,

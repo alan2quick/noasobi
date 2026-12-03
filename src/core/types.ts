@@ -47,6 +47,8 @@ export interface SwimParams {
   roamRadius?: number;
   /** 0 = only the tail beats (sharks) .. 1 = the whole body undulates. Default 0.5. */
   bodyWave?: number;
+  /** Scales how far the tail swings (default 1). Seahorses barely move their curled tail. */
+  tailBeat?: number;
 }
 
 /** Pulse-and-drift movement for jellyfish-like creatures (locomotion 'swim-jelly'). */

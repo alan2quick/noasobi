@@ -14,7 +14,7 @@ export function rng(seed: number) {
   };
 }
 
-/** Fills an empty world with kelp groves and a few clownfish groups so there is something to see. */
+/** Fills an empty world with kelp groves and a few of every creature so there is something to see. */
 export function seedDemoWorld() {
   const app = useApp.getState();
   if (app.entities.length > 0) return;
@@ -76,4 +76,27 @@ export function seedDemoWorld() {
     rotationY: 0,
     scale: 1,
   });
+
+  // A pair of angelfish around two of the groves, and a pair of seahorses close in to two others.
+  const pairs: [string, [number, number][], number][] = [
+    ['angelfish', [[0, -6], [16, -22]], 2],
+    ['seahorse', [[-14, -18], [24, 6]], 0.8],
+  ];
+  for (const [id, spots, lift] of pairs) {
+    const sp = getSpecies(id);
+    for (const [gx, gz] of spots) {
+      for (let i = 0; i < 2; i++) {
+        const x = gx + (rand() - 0.5) * 3;
+        const z = gz + (rand() - 0.5) * 3;
+        app.addEntity({
+          speciesId: sp.id,
+          designId: templateDesignId(sp.id),
+          name: sp.name,
+          position: [x, terrainHeight(x, z) + lift + rand(), z],
+          rotationY: rand() * Math.PI * 2,
+          scale: sp.scaleRange[0] + rand() * (sp.scaleRange[1] - sp.scaleRange[0]),
+        });
+      }
+    }
+  }
 }
